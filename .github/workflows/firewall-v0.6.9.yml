@@ -10,7 +10,8 @@ permissions:
   pull-requests: write
 
 env:
-  SSD_IMAGE: docker.io/opsmx11/ssd-scanner-cli:v0.6.17
+  # CLI v2026.12.2, needs SSD 2026.12 or newer
+  SSD_IMAGE: docker.io/opsmx11/ssd-scanner-cli:b2a874dc-202612101602
 
 jobs:
   security-scan:
@@ -67,8 +68,8 @@ jobs:
             -v "$GITHUB_WORKSPACE:/home/scanner/source:ro" \
             -v "$RESULTS_DIR:/home/scanner/.local/bin/ssd-scan-results" \
             "$SSD_IMAGE" \
-              --scanners=trivy,cdxgen,opengrep \
-              --trivy-scanners=codelicensescan,codesecretscan \
+              --scanners=opsmxscan,cdxgen \
+              --opsmx-scanners=sastcodescan,sourcelicensescan,sourcesecretscan \
               --cdxgen-scanners=sourcecodesbom \
               --repository-url="$REPOSITORY_URL" \
               --source-code-path=/home/scanner/source \
